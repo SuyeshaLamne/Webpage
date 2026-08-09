@@ -11,8 +11,8 @@ const nodes = [
 
 export default function PipelineSignature() {
   return (
-    <div className="w-full max-w-xl">
-      <div className="relative flex items-center justify-between">
+    <div className="w-full max-w-2xl">
+      <div className="relative flex items-center justify-between gap-6">
         <svg
           className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[2px]"
           preserveAspectRatio="none"
@@ -60,7 +60,7 @@ export default function PipelineSignature() {
                 delay: 0.6 + i * 0.25,
               }}
             />
-            <span className="node-label whitespace-nowrap">{node.label}</span>
+            <span className="node-label hidden whitespace-nowrap sm:block">{node.label}</span>
           </motion.div>
         ))}
       </div>
