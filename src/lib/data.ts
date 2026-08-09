@@ -72,6 +72,48 @@ export const experience: ExperienceEntry[] = [
       "Prompt Engineering",
     ],
   },
+  {
+    company: "Humanitarians AI",
+    role: "Data Engineer",
+    duration: "Jul 2025 — Jan 2026",
+    location: "Boston, MA",
+    summary:
+      "Built and maintained AI agents and LLM-powered pipelines that automated repetitive workflows across humanitarian data initiatives, cutting manual intervention in data collection and reporting.",
+    responsibilities: [
+      "Developed and maintained AI agents using prompt engineering techniques to automate repetitive workflows and improve operational efficiency across humanitarian data initiatives",
+      "Designed and tested LLM-powered pipelines to streamline data processing, accessibility, and cross-functional integration",
+      "Engineered agentic workflows that reduced manual intervention in data collection and reporting processes",
+    ],
+    tech: ["AI Agents", "LLMs", "Prompt Engineering", "Workflow Automation", "Python"],
+  },
+  {
+    company: "London ESG Analytics",
+    role: "Data Analyst Intern",
+    duration: "Jun 2024 — Aug 2024",
+    location: "Boston, MA",
+    summary:
+      "Standardized and validated analytics datasets across reporting environments and partnered with the analytics team on operational analysis and process redesign to improve data quality and productivity.",
+    responsibilities: [
+      "Standardized and validated analytics datasets across 3 reporting environments using Python, SQL, and data profiling techniques, cutting down output errors by 25% and improving data quality reliability",
+      "Collaborated with 2 analysts to conduct operational data analysis and create enterprise growth strategies, redesigning front desk processes to increase employee productivity by 50% across support functions",
+    ],
+    tech: ["Python", "SQL", "Data Profiling", "Data Validation"],
+  },
+  {
+    company: "Tata Consultancy Services",
+    role: "Analyst",
+    duration: "Jul 2020 — Aug 2023",
+    location: "Mumbai, Maharashtra, India",
+    summary:
+      "Owned data modeling, ETL, and reporting workflows for enterprise clients, building dashboards and automated reports while ensuring data accuracy through validation and compliance checks.",
+    responsibilities: [
+      "Designed and optimized data models, ETL workflows, and reporting processes to improve data accuracy, efficiency, and availability for business insights",
+      "Built interactive dashboards and automated reports to track key performance indicators (KPIs), financial metrics, and workforce trends for stakeholders",
+      "Conducted data validation, auditing, and compliance checks on large datasets to ensure reliability, accuracy, and quality in analytics workflows",
+      "Partnered with cross-functional teams to provide actionable insights through data analysis, forecasting, and process optimization",
+    ],
+    tech: ["SQL", "ETL", "Data Modeling", "Dashboards", "Data Validation", "Forecasting"],
+  },
 ];
 
 export type ProjectCategory =
