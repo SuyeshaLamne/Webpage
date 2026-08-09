@@ -35,7 +35,7 @@ export default function Resume() {
         </div>
         <div className="flex gap-3 shrink-0">
           <a
-            href="/resume.pdf"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/resume.pdf`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
@@ -43,7 +43,7 @@ export default function Resume() {
             <Eye size={14} /> Preview
           </a>
           <a
-            href="/resume.pdf"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/resume.pdf`}
             download
             className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
             style={{ background: "var(--accent)", color: "#06110d" }}
