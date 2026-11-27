@@ -13,6 +13,17 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // react-three-fiber's useFrame is an imperative per-frame callback, not a
+    // render path — mutating three.js objects there is the documented R3F
+    // pattern, but the React Compiler-oriented purity rules can't tell it
+    // apart from a render-time mutation.
+    files: ["src/components/night-valley/**/*.{ts,tsx}"],
+    rules: {
+      "react-hooks/purity": "off",
+      "react-hooks/immutability": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

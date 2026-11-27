@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { profile } from "@/lib/data";
 import PipelineSignature from "./PipelineSignature";
+import HeroVisual from "./HeroVisual";
+import { startHoverTransition, stopHoverTransition } from "./night-valley/transitionState";
+import { toggleAmbientMute } from "./night-valley/ambientAudio";
 
 export default function Hero() {
   const roles = profile.roles;
   const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [muted, setMuted] = useState(true);
 
   useEffect(() => {
     const current = roles[roleIndex];
@@ -34,108 +39,97 @@ export default function Hero() {
     return () => clearTimeout(timeout);
   }, [text, deleting, roleIndex, roles]);
 
+  const onToggleSound = () => {
+    const nowMuted = toggleAmbientMute();
+    setMuted(nowMuted);
+  };
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden text-center"
+      style={
+        {
+          // The valley is always a night scene — pin the hero's text colors
+          // to light-on-dark regardless of the site's light/dark toggle.
+          "--bg": "#05070a",
+          "--text": "#f3f6f9",
+          "--muted": "#aab6c2",
+          "--border": "rgba(243,246,249,0.3)",
+          "--accent": "#52e6c1",
+        } as CSSProperties
+      }
     >
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div
-          className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full opacity-[0.15] blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, var(--accent) 0%, var(--accent-2) 45%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-      </div>
+      <HeroVisual />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            "radial-gradient(60% 50% at 50% 45%, rgba(9,13,19,0.35) 0%, rgba(9,13,19,0.12) 55%, rgba(9,13,19,0) 75%)",
+        }}
+      />
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="flex flex-col items-center text-center gap-6 max-w-3xl"
+        className="relative z-10 flex flex-col items-center gap-5 max-w-3xl"
       >
-        <div className="h-20 w-20 rounded-2xl border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center font-display text-2xl font-semibold">
-          SL
-        </div>
-
-        <div className="node-label">portfolio / suyesha-lamne</div>
-
-        <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tight">
-          {profile.name}
-        </h1>
-
-        <div className="h-8 font-mono text-base sm:text-lg" style={{ color: "var(--accent)" }}>
+        <div className="node-label h-5" style={{ color: "var(--accent)" }}>
           {text}
           <span className="animate-pulse">|</span>
         </div>
 
-        <p className="text-base sm:text-lg text-[var(--muted)] max-w-xl">
-          {profile.tagline}
+        <h1
+          className="font-normal tracking-tight"
+          style={{
+            fontFamily: 'Antonio, "Arial Narrow", var(--font-display), sans-serif',
+            fontSize: "clamp(3.2rem, 9vw, 7.4rem)",
+            lineHeight: 0.92,
+            letterSpacing: "-0.012em",
+            color: "var(--text)",
+          }}
+        >
+          Grown from data.
+        </h1>
+
+        <p className="text-base sm:text-lg leading-snug text-[var(--muted)] max-w-md">
+          Rooted in data.
+          <br />
+          Built for what&apos;s next.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
-          <a
-            href="#resume"
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
-            style={{ background: "var(--accent)", color: "#06110d" }}
-          >
-            View Resume <ArrowRight size={14} />
-          </a>
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
-          >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
-          >
-            Contact Me
-          </a>
-        </div>
+        <a
+          href="#projects"
+          aria-label="See my work"
+          onPointerEnter={startHoverTransition}
+          onPointerLeave={stopHoverTransition}
+          className="group mt-2 grid place-items-center h-14 w-14 rounded-full border-[1.5px] transition-colors hover:bg-[var(--accent)]"
+          style={{ borderColor: "var(--accent)" }}
+        >
+          <ArrowRight size={20} className="text-[var(--accent)] transition-colors group-hover:text-[#06110d]" />
+        </a>
 
-        <div className="flex items-center gap-4 mt-2">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-[var(--muted)] hover:text-[var(--text)] transition-colors"
-          >
-            <Github size={18} />
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-[var(--muted)] hover:text-[var(--text)] transition-colors"
-          >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href={`mailto:${profile.email}`}
-            aria-label="Email"
-            className="text-[var(--muted)] hover:text-[var(--text)] transition-colors"
-          >
-            <Mail size={18} />
-          </a>
-        </div>
-
-        <div className="mt-10">
+        <div className="mt-8">
           <PipelineSignature />
         </div>
       </motion.div>
+
+      <div className="pointer-events-auto absolute right-6 sm:right-11 bottom-6 sm:bottom-11 z-10 flex items-center gap-4">
+        <span className="node-label hidden sm:inline" style={{ color: "var(--muted)" }}>
+          scroll to wander
+        </span>
+        <span className="hidden sm:block h-6 w-px" style={{ background: "var(--border)" }} />
+        <button
+          onClick={onToggleSound}
+          aria-pressed={!muted}
+          aria-label="Ambient sound"
+          className="grid place-items-center h-9 w-9 rounded-full border transition-colors hover:border-[var(--accent)]"
+          style={{ borderColor: "var(--border)", color: "var(--text)" }}
+        >
+          {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        </button>
+      </div>
     </section>
   );
 }
