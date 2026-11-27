@@ -18,6 +18,8 @@ const VERTEX = /* glsl */ `
 
   varying float vHue;
   varying float vGlow;
+  varying float vBloom;
+  varying float vRot;
 
   void main() {
     vec3 pos = position;
@@ -49,10 +51,12 @@ const VERTEX = /* glsl */ `
     size *= 1.0 - push * 0.3;
 
     gl_Position = clip;
-    gl_PointSize = size * uPixelRatio * (300.0 / max(dist, 1.0));
+    gl_PointSize = size * uPixelRatio * (420.0 / max(dist, 1.0));
 
     vHue = aHue;
     vGlow = 0.35 + push * 0.65 + bloom * 0.15;
+    vBloom = bloom;
+    vRot = aSeed * 1.7;
   }
 `;
 
@@ -60,17 +64,37 @@ const FRAGMENT = /* glsl */ `
   precision mediump float;
   varying float vHue;
   varying float vGlow;
+  varying float vBloom;
+  varying float vRot;
 
   uniform vec3 uColorA;
   uniform vec3 uColorB;
 
   void main() {
     vec2 uv = gl_PointCoord - 0.5;
-    float d = length(uv) * 2.0;
-    float alpha = smoothstep(1.0, 0.0, d);
-    alpha = pow(alpha, 1.6);
 
-    vec3 color = mix(uColorA, uColorB, vHue);
+    float ca = cos(vRot);
+    float sa = sin(vRot);
+    uv = mat2(ca, -sa, sa, ca) * uv;
+
+    float r = length(uv) * 2.4;
+    float theta = atan(uv.y, uv.x);
+
+    // five-lobed blossom outline; buds (low vBloom) stay nearly round,
+    // full blooms (close to camera) resolve into distinct petals
+    float lobes = 0.62 + 0.38 * cos(theta * 5.0);
+    float petalEdge = mix(0.78, lobes, vBloom);
+    float petals = smoothstep(petalEdge, petalEdge - 0.22, r);
+
+    // bright stamen at the center
+    float center = smoothstep(0.26, 0.0, r);
+
+    float alpha = max(petals, center * 0.9);
+    if (alpha < 0.02) discard;
+
+    vec3 petalColor = mix(uColorA, uColorB, vHue);
+    vec3 color = mix(petalColor, vec3(1.0), center * 0.7);
+
     gl_FragColor = vec4(color * vGlow * 1.4, alpha * vGlow);
   }
 `;

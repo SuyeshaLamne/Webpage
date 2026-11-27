@@ -15,8 +15,8 @@ export default function NightValleyScene() {
     >
       <color attach="background" args={["#05070a"]} />
       <fog attach="fog" args={["#05070a", 8, 55]} />
-      <ambientLight intensity={0.25} color="#8fb8ff" />
-      <directionalLight position={[5, 8, -4]} intensity={0.3} color="#aecbff" />
+      <ambientLight intensity={0.4} color="#8fb8ff" />
+      <directionalLight position={[5, 8, -4]} intensity={0.55} color="#aecbff" />
       <Terrain />
       <FlowerField />
       <Dust />
