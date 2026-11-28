@@ -3,7 +3,6 @@
 import { Canvas } from "@react-three/fiber";
 import Terrain from "./Terrain";
 import FlowerField from "./FlowerField";
-import Leaves from "./Leaves";
 import LightRays from "./LightRays";
 import Dust from "./Dust";
 import CameraRig from "./CameraRig";
@@ -21,7 +20,6 @@ export default function NightValleyScene({ active = true }: { active?: boolean }
       <ambientLight intensity={0.4} color="#f5e3bf" />
       <directionalLight position={[5, 8, -4]} intensity={0.5} color="#ffd9a0" />
       <Terrain />
-      <Leaves />
       <FlowerField />
       <LightRays />
       <Dust />
