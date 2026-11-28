@@ -370,21 +370,16 @@ export const hobbies = [
 export const testimonials = [
   {
     quote:
-      "Add a recommendation from a manager, teammate, or client here — this card is ready whenever you are.",
-    name: "Your name",
-    role: "Role · Company",
+      "I had the pleasure of managing Suyesha during her internship at London ESG Analytics. She delivered high-impact work on complex data projects, and her Tableau and Power BI dashboards helped simplify key insights for decision-makers. Suyesha is detail-oriented, collaborative, and brings a problem-solving mindset that made her a valuable asset to the team.",
+    name: "Xiaoran (Ann) Cai",
+    role: "Manager, London ESG Analytics",
+    link: "https://www.linkedin.com/in/xrcai/",
   },
   {
     quote:
-      "Add a recommendation from a manager, teammate, or client here — this card is ready whenever you are.",
-    name: "Your name",
-    role: "Role · Company",
-  },
-  {
-    quote:
-      "Add a recommendation from a manager, teammate, or client here — this card is ready whenever you are.",
-    name: "Your name",
-    role: "Role · Company",
+      "I had the pleasure of working alongside Suyesha at Tata Consultancy Services, where we collaborated on several data-driven projects. She consistently brought clarity to complex problems and played a key role in streamlining reporting and improving data processes. Suyesha is a thoughtful and dependable teammate, always proactive in sharing ideas and helping others. Her attention to detail and collaborative mindset made her a great asset to our team.",
+    name: "Pratik B",
+    role: "Colleague, Tata Consultancy Services",
   },
 ];
 

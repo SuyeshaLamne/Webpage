@@ -11,10 +11,10 @@ export default function Testimonials() {
       <SectionHeader
         node="testimonials"
         title="What people say"
-        description="Placeholder cards — swap these for real recommendations from managers, teammates, or clients."
+        description="Recommendations from people I've worked with."
       />
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid sm:grid-cols-2 gap-5">
         {testimonials.map((t, i) => (
           <motion.div
             key={i}
@@ -22,12 +22,23 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="card-surface rounded-2xl p-5 border-dashed"
+            className="card-surface rounded-2xl p-5"
           >
             <Quote size={18} style={{ color: "var(--accent)" }} className="mb-3" />
             <p className="text-sm text-[var(--muted)] italic">&ldquo;{t.quote}&rdquo;</p>
             <div className="mt-4 text-sm">
-              <p className="font-medium">{t.name}</p>
+              {t.link ? (
+                <a
+                  href={t.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium hover:text-[var(--accent)] transition-colors"
+                >
+                  {t.name}
+                </a>
+              ) : (
+                <p className="font-medium">{t.name}</p>
+              )}
               <p className="text-[var(--muted)] text-xs">{t.role}</p>
             </div>
           </motion.div>

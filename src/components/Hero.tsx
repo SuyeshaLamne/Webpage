@@ -94,7 +94,7 @@ export default function Hero() {
             color: "var(--text)",
           }}
         >
-          Grown from data.
+          Suyesha Lamne.
         </h1>
 
         <p className="text-base sm:text-lg leading-snug text-[var(--muted)] max-w-md">
