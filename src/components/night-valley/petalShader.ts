@@ -72,6 +72,7 @@ export const PETAL_FRAGMENT = /* glsl */ `
   uniform float uLobes;
   uniform float uStretch;
   uniform float uCenterGlow;
+  uniform float uBrightness;
 
   vec3 triHue(float t) {
     float band = t * 3.0;
@@ -103,6 +104,6 @@ export const PETAL_FRAGMENT = /* glsl */ `
     vec3 petalColor = triHue(vHue);
     vec3 color = mix(petalColor, vec3(1.0), center * 0.7);
 
-    gl_FragColor = vec4(color * vGlow * 1.4, alpha * vGlow);
+    gl_FragColor = vec4(color * vGlow * 1.4 * uBrightness, alpha * vGlow);
   }
 `;

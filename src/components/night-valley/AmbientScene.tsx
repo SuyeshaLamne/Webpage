@@ -53,6 +53,7 @@ function AmbientPoints() {
       uLobes: { value: 5.0 },
       uStretch: { value: 1.0 },
       uCenterGlow: { value: 1.0 },
+      uBrightness: { value: 1.0 },
     }),
     []
   );
