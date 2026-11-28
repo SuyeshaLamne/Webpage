@@ -54,7 +54,7 @@ function RayMesh({ ray }: { ray: Ray }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const uniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color("#bcd4ff") },
+      uColor: { value: new THREE.Color("#ffe9c2") },
       uOpacity: { value: 0.05 },
     }),
     []

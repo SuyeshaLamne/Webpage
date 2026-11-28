@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AmbientBackdrop from "@/components/night-valley/AmbientBackdrop";
+import FilmGrain from "@/components/night-valley/FilmGrain";
 import { profile } from "@/lib/data";
 
 const siteUrl = "https://suyeshalamne.dev";
@@ -67,6 +68,7 @@ export default function RootLayout({
         <ThemeProvider>
           <AmbientBackdrop />
           {children}
+          <FilmGrain />
         </ThemeProvider>
       </body>
     </html>

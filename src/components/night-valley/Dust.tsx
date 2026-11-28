@@ -34,7 +34,7 @@ export default function Dust() {
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        color="#cfe8ff"
+        color="#fff3dc"
         size={0.035}
         transparent
         opacity={0.35}

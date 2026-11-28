@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import { terrainHeight } from "./terrain";
 
-const LOW_COLOR = new THREE.Color("#050a10");
-const HIGH_COLOR = new THREE.Color("#1f3d3a");
+const LOW_COLOR = new THREE.Color("#0a0a08");
+const HIGH_COLOR = new THREE.Color("#2b3d1e");
 
 export default function Terrain() {
   const geometry = useMemo(() => {

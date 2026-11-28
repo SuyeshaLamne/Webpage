@@ -68,9 +68,17 @@ export const PETAL_FRAGMENT = /* glsl */ `
 
   uniform vec3 uColorA;
   uniform vec3 uColorB;
+  uniform vec3 uColorC;
   uniform float uLobes;
   uniform float uStretch;
   uniform float uCenterGlow;
+
+  vec3 triHue(float t) {
+    float band = t * 3.0;
+    if (band < 1.0) return mix(uColorA, uColorB, band);
+    if (band < 2.0) return mix(uColorB, uColorC, band - 1.0);
+    return mix(uColorC, uColorA, band - 2.0);
+  }
 
   void main() {
     vec2 uv = gl_PointCoord - 0.5;
@@ -92,7 +100,7 @@ export const PETAL_FRAGMENT = /* glsl */ `
     float alpha = max(petals, center * 0.9);
     if (alpha < 0.02) discard;
 
-    vec3 petalColor = mix(uColorA, uColorB, vHue);
+    vec3 petalColor = triHue(vHue);
     vec3 color = mix(petalColor, vec3(1.0), center * 0.7);
 
     gl_FragColor = vec4(color * vGlow * 1.4, alpha * vGlow);
