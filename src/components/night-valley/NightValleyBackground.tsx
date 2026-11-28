@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 
 const NightValleyScene = dynamic(() => import("./NightValleyScene"), { ssr: false });
 
-export default function NightValleyBackground() {
+export default function NightValleyBackground({ active = true }: { active?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-      <NightValleyScene />
+      <NightValleyScene active={active} />
       <div
         className="pointer-events-none absolute inset-0"
         style={{

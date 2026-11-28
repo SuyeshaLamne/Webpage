@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Volume2, VolumeX } from "lucide-react";
@@ -9,6 +9,7 @@ import PipelineSignature from "./PipelineSignature";
 import HeroVisual from "./HeroVisual";
 import { startHoverTransition, stopHoverTransition } from "./night-valley/transitionState";
 import { toggleAmbientMute } from "./night-valley/ambientAudio";
+import { useInView } from "./night-valley/useInView";
 
 export default function Hero() {
   const roles = profile.roles;
@@ -16,6 +17,8 @@ export default function Hero() {
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [muted, setMuted] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, "200px");
 
   useEffect(() => {
     const current = roles[roleIndex];
@@ -47,6 +50,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      ref={sectionRef}
       className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden text-center"
       style={
         {
@@ -60,7 +64,7 @@ export default function Hero() {
         } as CSSProperties
       }
     >
-      <HeroVisual />
+      <HeroVisual active={inView} />
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{

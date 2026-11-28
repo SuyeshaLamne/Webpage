@@ -15,7 +15,7 @@ function supportsWebGL(): boolean {
   }
 }
 
-export default function HeroVisual() {
+export default function HeroVisual({ active = true }: { active?: boolean }) {
   const [useValley, setUseValley] = useState(false);
 
   useEffect(() => {
@@ -27,5 +27,5 @@ export default function HeroVisual() {
     setUseValley(!reducedMotion && supportsWebGL());
   }, []);
 
-  return useValley ? <NightValleyBackground /> : <ShaderBackground />;
+  return useValley ? <NightValleyBackground active={active} /> : <ShaderBackground />;
 }

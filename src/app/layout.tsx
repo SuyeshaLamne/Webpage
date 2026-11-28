@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import AmbientBackdrop from "@/components/night-valley/AmbientBackdrop";
 import { profile } from "@/lib/data";
 
 const siteUrl = "https://suyeshalamne.dev";
@@ -63,7 +64,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <AmbientBackdrop />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
